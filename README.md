@@ -1,0 +1,64 @@
+# Kindred — Communication Studio
+
+A responsive, local-first AAC and visual-support starter app. Built with plain HTML, CSS, and JavaScript so it can run in VS Code without installing packages.
+
+## Included in this prototype
+- Picture/word communication board with phrase building, undo, clear, and browser text-to-speech.
+- Add custom communication cards with a label, symbol, and category.
+- Multi-select sensory and feelings check-in with optional speech output.
+- Visual routine list with completion toggles and custom steps.
+- Search, keyboard focus styles, screen-reader announcements, larger text, and reduced-motion setting.
+- Saves custom cards and routine steps in browser `localStorage`.
+
+## Run it in VS Code
+1. Extract the ZIP.
+2. Open the `Kindred_Communication_Studio` folder in VS Code.
+3. Install the **Live Server** extension (Ritwick Dey) if it is not already installed.
+4. Right-click `index.html` and choose **Open with Live Server**.
+5. The app opens in your browser. No build step or API key is needed.
+
+You can also open `index.html` directly, but Live Server is recommended.
+
+## Important design and safety notes
+This is a learning prototype, not a clinical AAC product or a replacement for an individual's established communication system. AAC should support a person's autonomy; never require speech, eye contact, task completion, or a particular answer to earn access to communication. Keep "no", "stop", "help", "break", and "I don't know" available and easy to reach. Adapt vocabulary, symbols, language, and layout with the person who will use the app and, when appropriate, their speech-language pathologist or AAC specialist.
+
+The app stores custom cards and routines in this browser's local storage. It does not currently sync, encrypt, back up, or provide caregiver accounts. Do not put sensitive personal information on a shared device. Browser speech voices vary by device and language.
+
+## Next development milestones
+1. Add user-selectable photo uploads and recorded familiar voices (with clear consent and local privacy controls).
+2. Add multilingual vocabulary and editable categories / board layouts.
+3. Add optional caregiver editing with separate permissions and export/backup.
+4. Conduct usability testing with autistic people and AAC users, paying them for their expertise.
+5. Add secure, accessible sync only after a privacy and threat-model review.
+
+# Kindred — Communication Studio | Mission 04
+
+Mission 04 adds personalized communication features to the original Kindred prototype.
+
+## Features
+- Create personal communication cards with a phrase, category, and emoji.
+- Attach a personal image to a card.
+- Record and preview a familiar voice for a card.
+- Play a card's familiar recording when it is selected in the message.
+- Use browser text-to-speech for cards without a recording.
+- Reorder cards using the up/down controls.
+- Select a speech language for browser text-to-speech.
+- Retains the original feelings check-in and visual routine modules.
+- Stores card metadata and preferences in localStorage.
+- Stores image and audio Blobs in IndexedDB.
+
+## Open in VS Code
+1. Extract this folder.
+2. Open the folder in VS Code.
+3. Open `index.html` with Live Server.
+4. Use a recent Chrome or Edge browser for the best MediaRecorder support.
+
+Microphone recording requires a secure context. `http://localhost` via Live Server is treated as a secure context by modern browsers. Grant microphone permission when prompted.
+
+## Privacy and consent
+All photos and recordings are stored locally in the browser profile using IndexedDB. They are not uploaded to a server. Only record a person's voice with their informed permission and follow any applicable caregiver/guardian consent requirements. Avoid sensitive photos or recordings on shared devices.
+
+Deleting a card does not currently delete its media from IndexedDB; orphaned media can remain until browser site data is cleared. This prototype does not provide encryption, backup, sync, accounts, or remote sharing.
+
+## Language note
+The speech-language setting selects a browser speech voice/locale when available. It does not translate card text. The user or communication partner should enter the card phrase in the intended language. Actual installed voices vary by browser and operating system.

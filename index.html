@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+
+  <meta name="description" content="Kindred Communication Studio — a customizable communication and learning platform.">
+
+  <title>Kindred — Communication Studio</title>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <!-- ACCESSIBILITY: SKIP NAVIGATION -->
+  <a class="skip-link" href="#main">
+    Skip to main content
+  </a>
+
+
+  <!-- ==========================================
+         HEADER
+         ========================================== -->
+
+  <header class="topbar">
+
+    <div class="brand">
+
+      <div class="brand-mark" aria-hidden="true">
+        ✳
+      </div>
+
+      <div>
+        <strong>kindred</strong>
+        <span>communication studio</span>
+      </div>
+
+    </div>
+
+    <div class="top-actions">
+
+      <span class="local-note">
+        <span class="status-dot"></span>
+        Saved on this device
+      </span>
+
+      <button class="icon-button" id="settingsButton" aria-label="Open display settings" title="Display settings">
+
+        ⚙
+
+      </button>
+
+    </div>
+
+  </header>
+
+
+  <!-- ==========================================
+         MAIN APPLICATION
+         ========================================== -->
+
+  <main id="main" class="layout">
+
+
+    <!-- ======================================
+             SIDEBAR NAVIGATION
+             ====================================== -->
+
+    <aside class="sidebar" aria-label="Main navigation">
+
+      <p class="eyebrow">
+        YOUR SPACE
+      </p>
+
+      <button class="nav-item active" data-view="communicate">
+
+        <span>▦</span>
+        Communication
+
+      </button>
+
+      <button class="nav-item" data-view="checkin">
+
+        <span>◉</span>
+        How I feel
+
+      </button>
+
+      <button class="nav-item" data-view="routine">
+
+        <span>☷</span>
+        My routine
+
+      </button>
+
+
+      <div class="side-help">
+
+        <div class="help-icon">
+          ♡
+        </div>
+
+        <strong>
+          Your voice matters.
+        </strong>
+
+        <p>
+          There is no wrong way to communicate.
+          Take your time.
+        </p>
+
+      </div>
+
+    </aside>
+
+
+    <!-- ======================================
+             MAIN CONTENT AREA
+             ====================================== -->
+
+    <section class="content">
+
+
+      <!-- ==================================
+                 MODULE 01: COMMUNICATION BOARD
+                 ================================== -->
+
+      <section id="communicateView" class="view">
+
+        <div class="page-heading">
+
+          <div>
+
+            <p class="eyebrow">
+              COMMUNICATION BOARD · MISSION 04
+            </p>
+
+            <h1>
+              What would you like to say?
+            </h1>
+
+            <p class="subheading">
+              Choose a picture to build a message.
+              You can change or clear it anytime.
+            </p>
+
+          </div>
+
+          <button class="primary-button" id="addCardButton">
+
+            ＋ Add a card
+
+          </button>
+
+        </div>
+
+
+        <!-- MESSAGE BUILDER -->
+
+        <section class="message-panel" aria-label="Message builder">
+
+          <div class="message-copy">
+
+            <span class="panel-label">
+              MY MESSAGE
+            </span>
+
+            <p id="messageText" aria-live="polite">
+              Your message will appear here…
+            </p>
+
+          </div>
+
+
+          <div class="message-actions">
+
+            <button class="soft-button" id="speakButton" disabled>
+
+              🔊 Speak
+
+            </button>
+
+            <button class="soft-button" id="removeLastButton" disabled>
+
+              ⌫ Undo
+
+            </button>
+
+            <button class="text-button" id="clearMessageButton" disabled>
+
+              Clear
+
+            </button>
+
+          </div>
+
+        </section>
+
+
+        <!-- COMMUNICATION CARD SEARCH -->
+
+        <div class="board-toolbar">
+
+          <div>
+
+            <h2>
+              My words
+            </h2>
+
+            <p>
+              Tap a card to add it to your message.
+              Use the arrows to organize your board.
+            </p>
+
+          </div>
+
+
+          <label class="search-wrap">
+
+            <span aria-hidden="true">
+              ⌕
+            </span>
+
+            <input id="cardSearch" type="search" placeholder="Find a word…" aria-label="Find a communication card">
+
+          </label>
+
+        </div>
+
+
+        <!-- COMMUNICATION CARDS -->
+
+        <div id="cardBoard" class="card-board" aria-label="Communication cards">
+
+        </div>
+
+
+        <p class="privacy-note">
+
+          Photos and recordings are stored in this
+          browser on this device.
+
+          They are not uploaded to a server.
+
+          Avoid storing sensitive information
+          on a shared device.
+
+        </p>
+
+      </section>
+
+
+      <!-- ==================================
+                 MODULE 02: FEELINGS CHECK-IN
+                 ================================== -->
+
+      <section id="checkinView" class="view hidden">
+
+        <div class="page-heading">
+
+          <div>
+
+            <p class="eyebrow">
+              CHECK-IN
+            </p>
+
+            <h1>
+              How is your body feeling?
+            </h1>
+
+            <p class="subheading">
+
+              You can choose more than one.
+              Your feelings do not need to be explained.
+
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <!-- FEELINGS GRID -->
+
+        <div id="feelingGrid" class="feeling-grid">
+
+        </div>
+
+
+        <!-- FEELINGS MESSAGE -->
+
+        <div class="checkin-result">
+
+          <span class="panel-label">
+            I WANT SOMEONE TO KNOW
+          </span>
+
+          <p id="feelingMessage" aria-live="polite">
+
+            Choose any cards that fit right now.
+
+          </p>
+
+          <button class="soft-button" id="speakFeeling" disabled>
+
+            🔊 Speak my check-in
+
+          </button>
+
+        </div>
+
+      </section>
+
+
+      <!-- ==================================
+                 MODULE 03: VISUAL ROUTINE BUILDER
+                 ================================== -->
+
+      <section id="routineView" class="view hidden">
+
+        <div class="page-heading">
+
+          <div>
+
+            <p class="eyebrow">
+              MY ROUTINE
+            </p>
+
+            <h1>
+              One step at a time.
+            </h1>
+
+            <p class="subheading">
+
+              A flexible visual list.
+              You can change the order or skip a step.
+
+            </p>
+
+          </div>
+
+
+          <button class="primary-button" id="addRoutineButton">
+
+            ＋ Add a step
+
+          </button>
+
+        </div>
+
+
+        <!-- ROUTINE INTRODUCTION -->
+
+        <div class="routine-intro">
+
+          <span>🌱</span>
+
+          <div>
+
+            <strong>
+              My day, my pace
+            </strong>
+
+            <p>
+              Finishing a step is optional.
+              You are in charge of your routine.
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <!-- ROUTINE LIST -->
+
+        <div id="routineList" class="routine-list">
+
+        </div>
+
+      </section>
+
+    </section>
+
+  </main>
+
+
+  <!-- ==========================================
+         MISSION 04: ADD PERSONALIZED CARD
+         ========================================== -->
+
+  <dialog id="addCardDialog" class="modal">
+
+    <form method="dialog" id="addCardForm">
+
+
+      <div class="modal-heading">
+
+        <div>
+
+          <p class="eyebrow">
+            MISSION 04 · MAKE IT YOURS
+          </p>
+
+          <h2>
+            Add a communication card
+          </h2>
+
+        </div>
+
+        <button class="icon-button" value="cancel" aria-label="Close">
+
+          ✕
+
+        </button>
+
+      </div>
+
+
+      <!-- CUSTOM WORD OR PHRASE -->
+
+      <label>
+
+        Word or phrase
+
+        <input id="newCardLabel" maxlength="80" required placeholder="For example: My blue headphones">
+
+      </label>
+
+
+      <!-- CARD CATEGORY -->
+
+      <label>
+
+        Category
+
+        <select id="newCardCategory">
+
+          <option>Everyday</option>
+          <option>Needs</option>
+          <option>Feelings</option>
+          <option>People</option>
+          <option>Activities</option>
+          <option>Places</option>
+          <option>My phrases</option>
+
+        </select>
+
+      </label>
+
+
+      <!-- CARD EMOJI -->
+
+      <label>
+
+        Emoji or symbol
+
+        <select id="newCardEmoji">
+
+          <option>💬</option>
+          <option>🍎</option>
+          <option>💧</option>
+          <option>🧸</option>
+          <option>🎧</option>
+          <option>🏠</option>
+          <option>🚽</option>
+          <option>🛑</option>
+          <option>❤️</option>
+          <option>🌳</option>
+          <option>📚</option>
+          <option>🎮</option>
+          <option>🧑‍🤝‍🧑</option>
+          <option>☀️</option>
+          <option>🌙</option>
+
+        </select>
+
+      </label>
+
+
+      <!-- PERSONAL PHOTOGRAPH UPLOAD -->
+
+      <div class="media-field">
+
+        <label for="newCardPhoto">
+          Personal photo (optional)
+        </label>
+
+        <input id="newCardPhoto" type="file" accept="image/*">
+
+
+        <div class="photo-preview-wrap">
+
+          <img id="photoPreview" alt="Preview of selected communication card photo" hidden>
+
+          <span id="photoPlaceholder">
+            No photo selected
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <!-- FAMILIAR VOICE RECORDING -->
+
+      <div class="media-field">
+
+        <span class="field-title">
+          Familiar voice recording (optional)
+        </span>
+
+        <p class="field-help">
+
+          Record a short word or phrase in a familiar voice.
+          You can use text-to-speech instead if you prefer.
+
+        </p>
+
+
+        <div class="record-controls">
+
+          <button type="button" class="soft-button" id="startRecordingButton">
+
+            ● Record voice
+
+          </button>
+
+
+          <button type="button" class="soft-button" id="stopRecordingButton" disabled>
+
+            ■ Stop
+
+          </button>
+
+
+          <button type="button" class="soft-button" id="previewRecordingButton" disabled>
+
+            ▶ Preview
+
+          </button>
+
+
+          <button type="button" class="text-button" id="clearRecordingButton" disabled>
+
+            Remove
+
+          </button>
+
+        </div>
+
+
+        <p id="recordingStatus" class="recording-status" aria-live="polite">
+
+          No voice recording added.
+
+        </p>
+
+      </div>
+
+
+      <!-- SAVE PERSONALIZED CARD -->
+
+      <div class="modal-actions">
+
+        <button class="soft-button" value="cancel">
+
+          Cancel
+
+        </button>
+
+        <button class="primary-button" id="saveCardButton" value="default">
+
+          Save card
+
+        </button>
+
+      </div>
+
+    </form>
+
+  </dialog>
+
+
+  <!-- ==========================================
+         ADD ROUTINE STEP
+         ========================================== -->
+
+  <dialog id="addRoutineDialog" class="modal">
+
+    <form method="dialog" id="addRoutineForm">
+
+
+      <div class="modal-heading">
+
+        <div>
+
+          <p class="eyebrow">
+            MY ROUTINE
+          </p>
+
+          <h2>
+            Add a step
+          </h2>
+
+        </div>
+
+        <button class="icon-button" value="cancel" aria-label="Close">
+
+          ✕
+
+        </button>
+
+      </div>
+
+
+      <label>
+
+        Step name
+
+        <input id="newRoutineLabel" maxlength="60" required placeholder="For example: Pack my bag">
+
+      </label>
+
+
+      <label>
+
+        Picture or symbol
+
+        <select id="newRoutineEmoji">
+
+          <option>⭐</option>
+          <option>🪥</option>
+          <option>🍽️</option>
+          <option>🎒</option>
+          <option>🚿</option>
+          <option>📖</option>
+          <option>🧸</option>
+          <option>🧘</option>
+          <option>🎨</option>
+          <option>🏡</option>
+
+        </select>
+
+      </label>
+
+
+      <div class="modal-actions">
+
+        <button class="soft-button" value="cancel">
+
+          Cancel
+
+        </button>
+
+        <button class="primary-button" id="saveRoutineButton" value="default">
+
+          Add step
+
+        </button>
+
+      </div>
+
+    </form>
+
+  </dialog>
+
+
+  <!-- ==========================================
+         DISPLAY AND SPEECH SETTINGS
+         ========================================== -->
+
+  <dialog id="settingsDialog" class="modal">
+
+    <form method="dialog">
+
+
+      <div class="modal-heading">
+
+        <div>
+
+          <p class="eyebrow">
+            YOUR SPACE
+          </p>
+
+          <h2>
+            Display and speech settings
+          </h2>
+
+        </div>
+
+        <button class="icon-button" value="cancel" aria-label="Close">
+
+          ✕
+
+        </button>
+
+      </div>
+
+
+      <!-- LARGER TEXT -->
+
+      <label class="setting-row">
+
+        Larger text
+
+        <input type="checkbox" id="largeTextToggle">
+
+      </label>
+
+
+      <!-- REDUCED MOTION -->
+
+      <label class="setting-row">
+
+        Reduce motion
+
+        <input type="checkbox" id="reduceMotionToggle">
+
+      </label>
+
+
+      <!-- SPEECH LANGUAGE -->
+
+      <label>
+
+        Speech language
+
+        <select id="speechLanguage">
+
+          <option value="en-US">
+            English (United States)
+          </option>
+
+          <option value="en-GB">
+            English (United Kingdom)
+          </option>
+
+          <option value="es-ES">
+            Español (España)
+          </option>
+
+          <option value="es-MX">
+            Español (México)
+          </option>
+
+          <option value="fr-FR">
+            Français
+          </option>
+
+          <option value="de-DE">
+            Deutsch
+          </option>
+
+          <option value="it-IT">
+            Italiano
+          </option>
+
+          <option value="pt-BR">
+            Português (Brasil)
+          </option>
+
+          <option value="ja-JP">
+            日本語
+          </option>
+
+          <option value="ko-KR">
+            한국어
+          </option>
+
+          <option value="zh-CN">
+            中文（普通话）
+          </option>
+
+          <option value="ar-SA">
+            العربية
+          </option>
+
+        </select>
+
+      </label>
+
+
+      <p class="field-help">
+
+        Available spoken voices depend on the browser
+        and device.
+
+        Card text is not automatically translated.
+
+      </p>
+
+
+      <p class="privacy-note">
+
+        These settings affect this app on this device only.
+
+      </p>
+
+
+      <div class="modal-actions">
+
+        <button class="primary-button" value="default">
+
+          Done
+
+        </button>
+
+      </div>
+
+    </form>
+
+  </dialog>
+
+
+  <!-- ==========================================
+         ACCESSIBILITY ANNOUNCEMENTS
+         ========================================== -->
+
+  <div id="liveNotice" class="sr-only" role="status" aria-live="polite">
+
+  </div>
+
+
+  <!-- ==========================================
+         JAVASCRIPT APPLICATION
+         ========================================== -->
+
+  <script src="app.js"></script>
+
+</body>
+
+</html>

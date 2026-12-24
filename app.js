@@ -1,8 +1,8 @@
 /* ============================================================
    KINDRED — COMMUNICATION STUDIO
-   MISSION 04: PERSONALIZED COMMUNICATION
+   MISSION 05: ACCESSIBILITY AND USER EXPERIENCE
    Photos, familiar voice recordings, personal phrases,
-   board organization, and selectable speech language.
+   board organization, and accessible card management.
    ============================================================ */
 
 const starterCards = [
@@ -51,22 +51,40 @@ function loadData(key, fallback) {
   }
 }
 
+/*
+ * Mission 05:
+ * Return true or false so the application can avoid announcing
+ * a successful change when browser storage rejects the update.
+ */
 function saveData(key, value) {
   try {
     localStorage.setItem(key, JSON.stringify(value));
+    return true;
   } catch (error) {
     console.error("Could not save local data:", error);
     announce("Could not save this change. Your browser storage may be full.");
+    return false;
   }
 }
 
 let cards = loadData("kindred-cards", starterCards);
-let routine = loadData("kindred-routine", defaultRoutine.map((item, index) => ({
-  id: "routine-" + index, emoji: item[0], label: item[1], done: false
-})));
+
+let routine = loadData(
+  "kindred-routine",
+  defaultRoutine.map((item, index) => ({
+    id: "routine-" + index,
+    emoji: item[0],
+    label: item[1],
+    done: false
+  }))
+);
+
 let preferences = loadData("kindred-preferences", {
-  largeText: false, reduceMotion: false, speechLanguage: "en-US"
+  largeText: false,
+  reduceMotion: false,
+  speechLanguage: "en-US"
 });
+
 let message = [];
 let selectedFeelings = new Set();
 
@@ -101,7 +119,9 @@ const elements = {
 
 function announce(text) {
   if (!elements.liveNotice) return;
+
   elements.liveNotice.textContent = "";
+
   requestAnimationFrame(() => {
     elements.liveNotice.textContent = text;
   });
@@ -120,6 +140,7 @@ function openMediaDatabase() {
 
     request.onupgradeneeded = () => {
       const db = request.result;
+
       if (!db.objectStoreNames.contains("media")) {
         db.createObjectStore("media", { keyPath: "id" });
       }
@@ -145,8 +166,12 @@ function saveMedia(blob, type) {
       Math.random().toString(36).slice(2, 8);
 
     const transaction = mediaState.db.transaction("media", "readwrite");
+
     transaction.objectStore("media").put({
-      id, blob, type, createdAt: Date.now()
+      id,
+      blob,
+      type,
+      createdAt: Date.now()
     });
 
     transaction.oncomplete = () => resolve(id);
@@ -179,9 +204,13 @@ function deleteMedia(id) {
     }
 
     const transaction = mediaState.db.transaction("media", "readwrite");
+
     transaction.objectStore("media").delete(id);
+
     transaction.oncomplete = () => resolve();
     transaction.onerror = () => reject(transaction.error);
+    transaction.onabort = () =>
+      reject(transaction.error || new Error("Media deletion was cancelled."));
   });
 }
 
@@ -202,6 +231,7 @@ function speak(text) {
 
   return new Promise(resolve => {
     const utterance = new SpeechSynthesisUtterance(text);
+
     utterance.rate = 0.9;
     utterance.pitch = 1;
     utterance.volume = 1;
@@ -211,6 +241,7 @@ function speak(text) {
 
     const finish = () => {
       if (finished) return;
+
       finished = true;
       resolve();
     };
@@ -245,6 +276,7 @@ async function playCardVoice(card) {
     }
 
     url = URL.createObjectURL(blob);
+
     const audio = new Audio(url);
 
     announce("Playing the familiar voice recording.");
@@ -254,10 +286,13 @@ async function playCardVoice(card) {
       audio.onerror = () => reject(new Error("Audio playback failed."));
       audio.play().catch(reject);
     });
+
   } catch (error) {
     console.error("Voice playback error:", error);
+
     announce("Could not play the voice recording. Using text-to-speech.");
     await speak(card.label);
+
   } finally {
     if (url) URL.revokeObjectURL(url);
   }
@@ -296,7 +331,9 @@ function renderMessage() {
 
 function addToMessage(card) {
   message.push(card);
+
   renderMessage();
+
   announce(card.label + " added to message.");
 }
 
@@ -304,7 +341,9 @@ function undoMessage() {
   if (!message.length) return;
 
   const removed = message.pop();
+
   renderMessage();
+
   announce(removed.label + " removed from message.");
 }
 
@@ -312,7 +351,9 @@ function clearMessage() {
   if (!message.length) return;
 
   message = [];
+
   renderMessage();
+
   announce("Message cleared.");
 }
 
@@ -320,6 +361,7 @@ function clearMessage() {
 
 function makeCardImage(card) {
   const image = document.createElement("img");
+
   image.className = "card-photo";
   image.alt = "";
   image.width = 64;
@@ -332,11 +374,13 @@ function makeCardImage(card) {
     }
 
     const url = URL.createObjectURL(blob);
+
     image.src = url;
 
     image.addEventListener("load", () => {
       URL.revokeObjectURL(url);
     }, { once: true });
+
   }).catch(error => {
     console.error("Could not load card photo:", error);
     image.remove();
@@ -347,6 +391,7 @@ function makeCardImage(card) {
 
 function renderCards() {
   const searchTerm = elements.cardSearch.value.trim().toLowerCase();
+
   elements.cardBoard.replaceChildren();
 
   const filtered = cards
@@ -359,11 +404,14 @@ function renderCards() {
   filtered.forEach(({ card, index }) => {
     // The wrapper is a div so buttons are not nested inside buttons.
     const cardElement = document.createElement("div");
+
     cardElement.className = "word-card";
 
     const mainButton = document.createElement("button");
+
     mainButton.className = "word-card-main";
     mainButton.type = "button";
+
     mainButton.setAttribute(
       "aria-label",
       "Add " + card.label + " to message"
@@ -373,8 +421,10 @@ function renderCards() {
       mainButton.append(makeCardImage(card));
     } else {
       const emoji = document.createElement("span");
+
       emoji.className = "emoji";
       emoji.textContent = card.emoji || "💬";
+
       mainButton.append(emoji);
     }
 
@@ -388,8 +438,10 @@ function renderCards() {
 
     if (card.audioId) {
       const voice = document.createElement("span");
+
       voice.className = "voice-indicator";
       voice.textContent = "♫ Familiar voice";
+
       mainButton.append(voice);
     }
 
@@ -399,45 +451,181 @@ function renderCards() {
     controls.className = "card-controls";
 
     const up = document.createElement("button");
+
     up.type = "button";
     up.className = "card-control";
     up.textContent = "↑";
-    up.setAttribute("aria-label", "Move " + card.label + " earlier");
+
+    up.setAttribute(
+      "aria-label",
+      "Move " + card.label + " earlier"
+    );
+
     up.disabled = index === 0;
+
     up.addEventListener("click", () => moveCard(index, -1));
 
     const down = document.createElement("button");
+
     down.type = "button";
     down.className = "card-control";
     down.textContent = "↓";
-    down.setAttribute("aria-label", "Move " + card.label + " later");
+
+    down.setAttribute(
+      "aria-label",
+      "Move " + card.label + " later"
+    );
+
     down.disabled = index === cards.length - 1;
+
     down.addEventListener("click", () => moveCard(index, 1));
 
-    controls.append(up, down);
+    // Mission 05: accessible communication card removal.
+    const remove = document.createElement("button");
+
+    remove.type = "button";
+    remove.className = "card-control card-delete";
+    remove.textContent = "Remove";
+
+    remove.setAttribute(
+      "aria-label",
+      "Remove communication card: " + card.label
+    );
+
+    remove.addEventListener(
+      "click",
+      () => deleteCommunicationCard(card.id)
+    );
+
+    controls.append(up, down, remove);
+
     cardElement.append(mainButton, controls);
+
     elements.cardBoard.append(cardElement);
   });
 
   if (!filtered.length) {
     const empty = document.createElement("p");
+
     empty.textContent =
       "No matching cards. Try another word or add a card.";
+
     elements.cardBoard.append(empty);
   }
 }
+
+/* -------------------- Mission 05: Card management -------------------- */
 
 function moveCard(index, direction) {
   const target = index + direction;
 
   if (target < 0 || target >= cards.length) return;
 
+  const previousCards = [...cards];
+
   [cards[index], cards[target]] = [cards[target], cards[index]];
 
-  saveData("kindred-cards", cards);
+  if (!saveData("kindred-cards", cards)) {
+    cards = previousCards;
+    renderCards();
+    return;
+  }
+
   renderCards();
-  announce("Communication board order updated.");
+
+  const movedCard = cards[target];
+
+  const movedButton = [...elements.cardBoard.querySelectorAll(".word-card-main")]
+    .find(button =>
+      button.getAttribute("aria-label") ===
+      "Add " + movedCard.label + " to message"
+    );
+
+  movedButton?.focus();
+
+  announce(
+    "Communication board order updated. " +
+    movedCard.label +
+    " moved."
+  );
 }
+
+async function deleteCommunicationCard(cardId) {
+  const card = cards.find(item => item.id === cardId);
+
+  if (!card) return;
+
+  const confirmed = window.confirm(
+    'Remove the communication card "' +
+    card.label +
+    '"? This also removes its saved photo and familiar voice recording.'
+  );
+
+  if (!confirmed) {
+    announce("Card kept. No changes were made.");
+    return;
+  }
+
+  const updatedCards = cards.filter(item => item.id !== cardId);
+
+  // Save the updated card list first.
+  // If saving fails, the original card and its media remain.
+  if (!saveData("kindred-cards", updatedCards)) {
+    announce(
+      "The card was not removed because the change could not be saved."
+    );
+
+    return;
+  }
+
+  cards = updatedCards;
+
+  // Remove the card from the current message as well,
+  // preventing a stale personalized voice or photo reference.
+  message = message.filter(item => item.id !== cardId);
+
+  renderMessage();
+  renderCards();
+
+  // Delete the associated personal media from IndexedDB.
+  let mediaCleanupSucceeded = true;
+
+  for (const mediaId of [card.photoId, card.audioId].filter(Boolean)) {
+    try {
+      await deleteMedia(mediaId);
+    } catch (error) {
+      mediaCleanupSucceeded = false;
+
+      console.error("Could not remove card media:", error);
+    }
+  }
+
+  // Return keyboard focus to a usable control after rendering.
+  const nextCardButton =
+    elements.cardBoard.querySelector(".word-card-main");
+
+  if (nextCardButton) {
+    nextCardButton.focus();
+  } else {
+    $("addCardButton")?.focus();
+  }
+
+  if (mediaCleanupSucceeded) {
+    announce(
+      '"' + card.label +
+      '" removed. Its saved photo and voice recording were also removed.'
+    );
+  } else {
+    announce(
+      '"' + card.label +
+      '" was removed, but some saved media could not be deleted. ' +
+      "Please retry after reopening the app or clear this site's data " +
+      "in browser settings."
+    );
+  }
+}
+
+/* -------------------- Personalized communication cards -------------------- */
 
 async function addCustomCard() {
   const label = $("newCardLabel").value.trim();
@@ -448,6 +636,7 @@ async function addCustomCard() {
   }
 
   const saveButton = $("saveCardButton");
+
   saveButton.disabled = true;
 
   try {
@@ -462,24 +651,50 @@ async function addCustomCard() {
       audioId = await saveMedia(mediaState.recordedBlob, "audio");
     }
 
-    cards.push({
+    const newCard = {
       id: "card-" + Date.now(),
       label,
       emoji: $("newCardEmoji").value,
       category: $("newCardCategory").value,
       photoId,
       audioId
-    });
+    };
 
-    saveData("kindred-cards", cards);
+    cards.push(newCard);
+
+    if (!saveData("kindred-cards", cards)) {
+      cards.pop();
+
+      if (photoId) {
+        await deleteMedia(photoId).catch(error =>
+          console.error("Could not clean up unsaved photo:", error)
+        );
+      }
+
+      if (audioId) {
+        await deleteMedia(audioId).catch(error =>
+          console.error("Could not clean up unsaved recording:", error)
+        );
+      }
+
+      return;
+    }
+
     renderCards();
+
     elements.addCardDialog.close();
+
     resetCardForm();
 
     announce("Personalized communication card added.");
+
   } catch (error) {
     console.error(error);
-    announce("The card could not be saved. Please check browser storage and try again.");
+
+    announce(
+      "The card could not be saved. Please check browser storage and try again."
+    );
+
   } finally {
     saveButton.disabled = false;
   }
@@ -504,22 +719,28 @@ function handlePhotoSelection(event) {
   clearPhotoPreview();
 
   const file = event.target.files?.[0];
+
   if (!file) return;
 
   if (!file.type.startsWith("image/")) {
     announce("Please choose an image file.");
+
     event.target.value = "";
+
     return;
   }
 
   // Keep large photos manageable for local storage.
   if (file.size > 8 * 1024 * 1024) {
     announce("Please choose an image smaller than 8 megabytes.");
+
     event.target.value = "";
+
     return;
   }
 
   mediaState.selectedPhoto = file;
+
   mediaState.selectedPhotoUrl = URL.createObjectURL(file);
 
   $("photoPreview").src = mediaState.selectedPhotoUrl;
@@ -534,18 +755,25 @@ function handlePhotoSelection(event) {
 function stopRecordingTracks() {
   if (mediaState.recordingStream) {
     mediaState.recordingStream.getTracks().forEach(track => track.stop());
+
     mediaState.recordingStream = null;
   }
 }
 
 async function startVoiceRecording() {
   if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
-    announce("Voice recording is not supported in this browser. Try a recent version of Chrome or Edge over HTTPS or localhost.");
+    announce(
+      "Voice recording is not supported in this browser. " +
+      "Try a recent version of Chrome or Edge over HTTPS or localhost."
+    );
+
     return;
   }
 
   try {
-    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const stream = await navigator.mediaDevices.getUserMedia({
+      audio: true
+    });
 
     mediaState.recordingStream = stream;
     mediaState.recordingChunks = [];
@@ -580,27 +808,37 @@ async function startVoiceRecording() {
 
       $("previewRecordingButton").disabled = false;
       $("clearRecordingButton").disabled = false;
-      $("recordingStatus").textContent = "Voice recording ready to save.";
+
+      $("recordingStatus").textContent =
+        "Voice recording ready to save.";
+
       $("recordingStatus").classList.remove("recording");
 
       stopRecordingTracks();
+
       announce("Voice recording finished.");
     };
 
     mediaState.recorder.start();
+
     mediaState.isRecording = true;
 
     $("startRecordingButton").disabled = true;
     $("stopRecordingButton").disabled = false;
     $("previewRecordingButton").disabled = true;
+
     $("recordingStatus").textContent =
       "Recording… Select Stop when finished.";
+
     $("recordingStatus").classList.add("recording");
 
     announce("Recording started. Speak your word or phrase.");
+
   } catch (error) {
     console.error(error);
+
     stopRecordingTracks();
+
     announce("Microphone access was not granted or is unavailable.");
   }
 }
@@ -608,6 +846,7 @@ async function startVoiceRecording() {
 function stopVoiceRecording() {
   if (mediaState.recorder && mediaState.isRecording) {
     mediaState.isRecording = false;
+
     mediaState.recorder.stop();
 
     $("startRecordingButton").disabled = false;
@@ -622,6 +861,7 @@ function previewVoiceRecording() {
 
   audio.play().catch(error => {
     console.error(error);
+
     announce("Could not preview the recording.");
   });
 }
@@ -631,7 +871,10 @@ function clearVoiceRecording() {
   if (mediaState.isRecording) {
     mediaState.isRecording = false;
 
-    if (mediaState.recorder && mediaState.recorder.state !== "inactive") {
+    if (
+      mediaState.recorder &&
+      mediaState.recorder.state !== "inactive"
+    ) {
       mediaState.recorder.onstop = null;
       mediaState.recorder.stop();
     }
@@ -652,7 +895,9 @@ function clearVoiceRecording() {
 
   $("previewRecordingButton").disabled = true;
   $("clearRecordingButton").disabled = true;
+
   $("recordingStatus").textContent = "No voice recording added.";
+
   $("recordingStatus").classList.remove("recording");
 
   announce("Voice recording removed.");
@@ -660,6 +905,7 @@ function clearVoiceRecording() {
 
 function resetCardForm() {
   $("addCardForm").reset();
+
   clearPhotoPreview();
   clearVoiceRecording();
 }
@@ -671,22 +917,31 @@ function renderFeelings() {
 
   starterFeelings.forEach(([emoji, label]) => {
     const button = document.createElement("button");
+
     button.type = "button";
     button.className = "feeling-card";
+
     button.setAttribute(
       "aria-pressed",
       String(selectedFeelings.has(label))
     );
 
     const icon = document.createElement("span");
+
     icon.className = "emoji";
     icon.textContent = emoji;
 
     const text = document.createElement("span");
+
     text.textContent = label;
 
     button.append(icon, text);
-    button.addEventListener("click", () => toggleFeeling(label));
+
+    button.addEventListener(
+      "click",
+      () => toggleFeeling(label)
+    );
+
     elements.feelingGrid.append(button);
   });
 }
@@ -699,6 +954,7 @@ function toggleFeeling(label) {
   }
 
   renderFeelings();
+
   updateFeelingMessage();
 }
 
@@ -710,10 +966,13 @@ function updateFeelingMessage() {
     : "Choose any cards that fit right now.";
 
   elements.feelingMessage.textContent = text;
+
   elements.speakFeeling.disabled = selected.length === 0;
 
   announce(
-    selected.length ? "Selected: " + text : "No feelings selected."
+    selected.length
+      ? "Selected: " + text
+      : "No feelings selected."
   );
 }
 
@@ -724,56 +983,98 @@ function renderRoutine() {
 
   routine.forEach(step => {
     const row = document.createElement("div");
-    row.className = "routine-step" + (step.done ? " done" : "");
+
+    row.className =
+      "routine-step" + (step.done ? " done" : "");
 
     const emoji = document.createElement("span");
+
     emoji.className = "step-emoji";
     emoji.textContent = step.emoji;
 
     const name = document.createElement("span");
+
     name.className = "routine-name";
     name.textContent = step.label;
 
     const check = document.createElement("button");
+
     check.className = "step-check";
     check.type = "button";
     check.textContent = step.done ? "✓ Done" : "Mark done";
-    check.setAttribute("aria-pressed", String(step.done));
-    check.addEventListener("click", () => toggleRoutineStep(step.id));
+
+    check.setAttribute(
+      "aria-pressed",
+      String(step.done)
+    );
+
+    check.addEventListener(
+      "click",
+      () => toggleRoutineStep(step.id)
+    );
 
     const remove = document.createElement("button");
+
     remove.className = "delete-step";
     remove.type = "button";
     remove.textContent = "✕";
-    remove.setAttribute("aria-label", "Remove " + step.label);
-    remove.addEventListener("click", () => deleteRoutineStep(step.id));
+
+    remove.setAttribute(
+      "aria-label",
+      "Remove " + step.label
+    );
+
+    remove.addEventListener(
+      "click",
+      () => deleteRoutineStep(step.id)
+    );
 
     row.append(emoji, name, check, remove);
+
     elements.routineList.append(row);
   });
 }
 
 function toggleRoutineStep(id) {
   const step = routine.find(item => item.id === id);
+
   if (!step) return;
 
   step.done = !step.done;
 
-  saveData("kindred-routine", routine);
+  if (!saveData("kindred-routine", routine)) {
+    step.done = !step.done;
+
+    renderRoutine();
+
+    return;
+  }
+
   renderRoutine();
 
   announce(
-    step.label + (step.done ? " marked complete." : " marked incomplete.")
+    step.label +
+    (step.done ? " marked complete." : " marked incomplete.")
   );
 }
 
 function deleteRoutineStep(id) {
   const step = routine.find(item => item.id === id);
+
   if (!step) return;
+
+  const previousRoutine = routine;
 
   routine = routine.filter(item => item.id !== id);
 
-  saveData("kindred-routine", routine);
+  if (!saveData("kindred-routine", routine)) {
+    routine = previousRoutine;
+
+    renderRoutine();
+
+    return;
+  }
+
   renderRoutine();
 
   announce(step.label + " removed from your routine.");
@@ -794,10 +1095,15 @@ function addRoutineStep() {
     done: false
   });
 
-  saveData("kindred-routine", routine);
+  if (!saveData("kindred-routine", routine)) {
+    routine.pop();
+    return;
+  }
+
   renderRoutine();
 
   elements.addRoutineDialog.close();
+
   $("addRoutineForm").reset();
 
   announce("New routine step added.");
@@ -811,6 +1117,7 @@ function showView(name) {
   });
 
   const selectedView = $(name + "View");
+
   if (!selectedView) return;
 
   selectedView.classList.remove("hidden");
@@ -833,20 +1140,38 @@ function showView(name) {
 /* -------------------- Display and speech preferences -------------------- */
 
 function applyPreferences() {
-  document.body.classList.toggle("large-text", preferences.largeText);
-  document.body.classList.toggle("reduce-motion", preferences.reduceMotion);
+  document.body.classList.toggle(
+    "large-text",
+    preferences.largeText
+  );
+
+  document.body.classList.toggle(
+    "reduce-motion",
+    preferences.reduceMotion
+  );
 
   $("largeTextToggle").checked = Boolean(preferences.largeText);
-  $("reduceMotionToggle").checked = Boolean(preferences.reduceMotion);
-  $("speechLanguage").value = preferences.speechLanguage || "en-US";
+
+  $("reduceMotionToggle").checked =
+    Boolean(preferences.reduceMotion);
+
+  $("speechLanguage").value =
+    preferences.speechLanguage || "en-US";
 }
 
 function updatePreferences() {
   preferences.largeText = $("largeTextToggle").checked;
-  preferences.reduceMotion = $("reduceMotionToggle").checked;
-  preferences.speechLanguage = $("speechLanguage").value;
 
-  saveData("kindred-preferences", preferences);
+  preferences.reduceMotion =
+    $("reduceMotionToggle").checked;
+
+  preferences.speechLanguage =
+    $("speechLanguage").value;
+
+  if (!saveData("kindred-preferences", preferences)) {
+    return;
+  }
+
   applyPreferences();
 
   announce("Preferences updated.");
@@ -855,26 +1180,49 @@ function updatePreferences() {
 /* -------------------- Dialog cleanup -------------------- */
 
 elements.addCardDialog.addEventListener("close", () => {
-  if (mediaState.isRecording) stopVoiceRecording();
+  if (mediaState.isRecording) {
+    stopVoiceRecording();
+  }
 });
 
 elements.addCardDialog.addEventListener("cancel", () => {
-  if (mediaState.isRecording) stopVoiceRecording();
+  if (mediaState.isRecording) {
+    stopVoiceRecording();
+  }
 });
 
 /* -------------------- Event listeners -------------------- */
 
 document.querySelectorAll(".nav-item").forEach(button => {
-  button.addEventListener("click", () => showView(button.dataset.view));
+  button.addEventListener(
+    "click",
+    () => showView(button.dataset.view)
+  );
 });
 
-elements.speakButton.addEventListener("click", speakMessage);
-elements.removeLastButton.addEventListener("click", undoMessage);
-elements.clearMessageButton.addEventListener("click", clearMessage);
-elements.cardSearch.addEventListener("input", renderCards);
+elements.speakButton.addEventListener(
+  "click",
+  speakMessage
+);
+
+elements.removeLastButton.addEventListener(
+  "click",
+  undoMessage
+);
+
+elements.clearMessageButton.addEventListener(
+  "click",
+  clearMessage
+);
+
+elements.cardSearch.addEventListener(
+  "input",
+  renderCards
+);
 
 $("addCardButton").addEventListener("click", () => {
   resetCardForm();
+
   elements.addCardDialog.showModal();
 });
 
@@ -882,14 +1230,34 @@ $("addCardForm").addEventListener("submit", event => {
   if (event.submitter?.value === "cancel") return;
 
   event.preventDefault();
+
   addCustomCard();
 });
 
-$("newCardPhoto").addEventListener("change", handlePhotoSelection);
-$("startRecordingButton").addEventListener("click", startVoiceRecording);
-$("stopRecordingButton").addEventListener("click", stopVoiceRecording);
-$("previewRecordingButton").addEventListener("click", previewVoiceRecording);
-$("clearRecordingButton").addEventListener("click", clearVoiceRecording);
+$("newCardPhoto").addEventListener(
+  "change",
+  handlePhotoSelection
+);
+
+$("startRecordingButton").addEventListener(
+  "click",
+  startVoiceRecording
+);
+
+$("stopRecordingButton").addEventListener(
+  "click",
+  stopVoiceRecording
+);
+
+$("previewRecordingButton").addEventListener(
+  "click",
+  previewVoiceRecording
+);
+
+$("clearRecordingButton").addEventListener(
+  "click",
+  clearVoiceRecording
+);
 
 elements.speakFeeling.addEventListener("click", () => {
   speak([...selectedFeelings].join(". "));
@@ -903,22 +1271,36 @@ $("addRoutineForm").addEventListener("submit", event => {
   if (event.submitter?.value === "cancel") return;
 
   event.preventDefault();
+
   addRoutineStep();
 });
 
 $("settingsButton").addEventListener("click", () => {
   applyPreferences();
+
   elements.settingsDialog.showModal();
 });
 
-$("largeTextToggle").addEventListener("change", updatePreferences);
-$("reduceMotionToggle").addEventListener("change", updatePreferences);
-$("speechLanguage").addEventListener("change", updatePreferences);
+$("largeTextToggle").addEventListener(
+  "change",
+  updatePreferences
+);
+
+$("reduceMotionToggle").addEventListener(
+  "change",
+  updatePreferences
+);
+
+$("speechLanguage").addEventListener(
+  "change",
+  updatePreferences
+);
 
 /* -------------------- Start application -------------------- */
 
 async function initializeApp() {
   applyPreferences();
+
   renderCards();
   renderMessage();
   renderFeelings();
@@ -926,20 +1308,29 @@ async function initializeApp() {
 
   try {
     await openMediaDatabase();
+
     renderCards();
 
     announce(
-      "Kindred Mission 4 is ready. Personal photos and voice recordings are available."
+      "Kindred Mission 5 is ready. " +
+      "Personal photos and voice recordings are available."
     );
+
   } catch (error) {
-    console.error("Media storage initialization failed:", error);
+    console.error(
+      "Media storage initialization failed:",
+      error
+    );
 
     announce(
-      "Kindred is ready, but personal photo and voice storage could not be opened in this browser."
+      "Kindred is ready, but personal photo and voice storage " +
+      "could not be opened in this browser."
     );
   }
 
-  console.log("Kindred Communication Studio — Mission 04 initialized.");
+  console.log(
+    "Kindred Communication Studio — Mission 05 initialized."
+  );
 }
 
 initializeApp();

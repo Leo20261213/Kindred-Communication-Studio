@@ -2,7 +2,7 @@
 
 /* ==========================================
    KINDRED — COMMUNICATION STUDIO
-   MISSION 04: PERSONALIZED COMMUNICATION
+   MISSION 05: ACCESSIBILITY AND USER EXPERIENCE
    ========================================== */
 
 :root {
@@ -903,5 +903,118 @@ body.reduce-motion *::after {
     *::after {
         scroll-behavior: auto !important;
         transition: none !important;
+    }
+}
+
+/* ==========================================
+   MISSION 05: ACCESSIBILITY IMPROVEMENTS
+   ========================================== */
+
+/* Larger, easier-to-target card controls. */
+.card-control {
+    min-height: 36px;
+    min-width: 36px;
+}
+
+.card-delete {
+    color: #8b3030;
+    border-color: #e5caca;
+    background: #fff7f7;
+}
+
+.card-delete:hover {
+    color: #6f2020;
+    background: #fceaea;
+    border-color: #c98d8d;
+}
+
+/* Keep keyboard focus visible on every interactive card control. */
+.word-card button:focus-visible,
+.feeling-card:focus-visible,
+.step-check:focus-visible,
+.delete-step:focus-visible,
+.primary-button:focus-visible,
+.soft-button:focus-visible,
+.text-button:focus-visible,
+.icon-button:focus-visible,
+.nav-item:focus-visible {
+    outline: 3px solid #9a5b00;
+    outline-offset: 3px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Ensure card controls remain usable at high browser zoom. */
+.card-controls {
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* Optional high-contrast class for a future settings control.
+   The class is safe to enable from JavaScript when the control is added. */
+body.high-contrast {
+    --ink: #101820;
+    --muted: #344054;
+    --line: #687386;
+    color: #101820;
+    background: #fff;
+}
+
+body.high-contrast .word-card,
+body.high-contrast .message-panel,
+body.high-contrast .checkin-result,
+body.high-contrast .routine-step,
+body.high-contrast .modal,
+body.high-contrast .feeling-card {
+    border: 2px solid #263348;
+}
+
+body.high-contrast .subheading,
+body.high-contrast .privacy-note,
+body.high-contrast .field-help,
+body.high-contrast .local-note,
+body.high-contrast .word-card small {
+    color: #263348;
+}
+
+body.high-contrast button {
+    border-width: 2px;
+}
+
+/* Respect user zoom and prevent text from being clipped. */
+.word-card,
+.routine-step,
+.message-panel {
+    min-width: 0;
+}
+
+.word-card strong,
+.routine-name,
+.message-copy p {
+    overflow-wrap: anywhere;
+}
+
+/* Increase spacing and control size when large text is enabled. */
+body.large-text .card-control,
+body.large-text .step-check,
+body.large-text .delete-step {
+    min-height: 42px;
+    font-size: 1rem;
+}
+
+@media (forced-colors: active) {
+
+    button,
+    input,
+    select,
+    .word-card,
+    .routine-step {
+        border: 1px solid ButtonText;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+        outline: 3px solid Highlight;
     }
 }

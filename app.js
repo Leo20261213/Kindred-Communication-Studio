@@ -81,6 +81,7 @@ let routine = loadData(
 
 let preferences = loadData("kindred-preferences", {
   largeText: false,
+  highContrast: false,
   reduceMotion: false,
   speechLanguage: "en-US"
 });
@@ -1146,11 +1147,20 @@ function applyPreferences() {
   );
 
   document.body.classList.toggle(
+    "high-contrast",
+    Boolean(preferences.highContrast)
+  );
+
+  document.body.classList.toggle(
     "reduce-motion",
     preferences.reduceMotion
   );
 
-  $("largeTextToggle").checked = Boolean(preferences.largeText);
+  $("largeTextToggle").checked =
+    Boolean(preferences.largeText);
+
+  $("highContrastToggle").checked =
+    Boolean(preferences.highContrast);
 
   $("reduceMotionToggle").checked =
     Boolean(preferences.reduceMotion);
@@ -1160,7 +1170,11 @@ function applyPreferences() {
 }
 
 function updatePreferences() {
-  preferences.largeText = $("largeTextToggle").checked;
+  preferences.largeText =
+    $("largeTextToggle").checked;
+
+  preferences.highContrast =
+    $("highContrastToggle").checked;
 
   preferences.reduceMotion =
     $("reduceMotionToggle").checked;
@@ -1332,5 +1346,10 @@ async function initializeApp() {
     "Kindred Communication Studio — Mission 05 initialized."
   );
 }
+
+$("highContrastToggle").addEventListener(
+  "change",
+  updatePreferences
+);
 
 initializeApp();

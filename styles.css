@@ -954,67 +954,126 @@ body.reduce-motion *::after {
    The class is safe to enable from JavaScript when the control is added. */
 body.high-contrast {
     --ink: #101820;
-    --muted: #344054;
-    --line: #687386;
+    --muted: #263445;
+    --line: #344054;
+
     color: #101820;
-    background: #fff;
+    background: #ffffff;
 }
 
+/* Main interface surfaces */
+
+body.high-contrast .topbar,
+body.high-contrast .sidebar,
+body.high-contrast .content,
+body.high-contrast .modal,
 body.high-contrast .word-card,
 body.high-contrast .message-panel,
 body.high-contrast .checkin-result,
 body.high-contrast .routine-step,
-body.high-contrast .modal,
-body.high-contrast .feeling-card {
-    border: 2px solid #263348;
+body.high-contrast .feeling-card,
+body.high-contrast .routine-intro,
+body.high-contrast .side-help,
+body.high-contrast .search-wrap {
+    color: #101820;
+    background-color: #ffffff;
+    border-color: #263445;
 }
 
+/* Headings and important text */
+
+body.high-contrast .brand strong,
+body.high-contrast .page-heading h1,
+body.high-contrast .board-toolbar h2,
+body.high-contrast .word-card strong,
+body.high-contrast .routine-name,
+body.high-contrast .message-copy p,
+body.high-contrast .modal h2,
+body.high-contrast .side-help strong {
+    color: #101820;
+}
+
+/* Supporting text */
+
+body.high-contrast .eyebrow,
+body.high-contrast .panel-label,
+body.high-contrast .brand span,
 body.high-contrast .subheading,
 body.high-contrast .privacy-note,
 body.high-contrast .field-help,
 body.high-contrast .local-note,
-body.high-contrast .word-card small {
-    color: #263348;
+body.high-contrast .word-card small,
+body.high-contrast .side-help p {
+    color: #263445;
 }
 
-body.high-contrast button {
-    border-width: 2px;
+/* Navigation */
+
+body.high-contrast .nav-item {
+    color: #101820;
+    border: 2px solid transparent;
 }
 
-/* Respect user zoom and prevent text from being clipped. */
-.word-card,
-.routine-step,
-.message-panel {
-    min-width: 0;
+body.high-contrast .nav-item.active {
+    color: #ffffff;
+    background-color: #101820;
+    border-color: #101820;
 }
 
-.word-card strong,
-.routine-name,
-.message-copy p {
-    overflow-wrap: anywhere;
+/* Buttons */
+
+body.high-contrast button:not(.primary-button) {
+    color: #101820;
+    border: 2px solid #263445;
 }
 
-/* Increase spacing and control size when large text is enabled. */
-body.large-text .card-control,
-body.large-text .step-check,
-body.large-text .delete-step {
-    min-height: 42px;
-    font-size: 1rem;
+body.high-contrast .primary-button {
+    color: #ffffff;
+    background-color: #102f55;
+    border: 2px solid #102f55;
 }
 
-@media (forced-colors: active) {
+body.high-contrast .soft-button {
+    color: #102f55;
+    background-color: #ffffff;
+    border-color: #102f55;
+}
 
-    button,
-    input,
-    select,
-    .word-card,
-    .routine-step {
-        border: 1px solid ButtonText;
-    }
+body.high-contrast .text-button {
+    color: #102f55;
+}
 
-    button:focus-visible,
-    input:focus-visible,
-    select:focus-visible {
-        outline: 3px solid Highlight;
-    }
+/* Form controls */
+
+body.high-contrast input,
+body.high-contrast select,
+body.high-contrast textarea {
+    color: #101820;
+    background-color: #ffffff;
+    border: 2px solid #263445;
+}
+
+body.high-contrast input::placeholder,
+body.high-contrast textarea::placeholder {
+    color: #344054;
+    opacity: 1;
+}
+
+/* Keyboard focus */
+
+body.high-contrast button:focus-visible,
+body.high-contrast input:focus-visible,
+body.high-contrast select:focus-visible,
+body.high-contrast textarea:focus-visible,
+body.high-contrast a:focus-visible,
+body.high-contrast .word-card-main:focus-visible {
+    outline: 3px solid #8a3ffc;
+    outline-offset: 3px;
+}
+
+/* Status indicator */
+
+body.high-contrast .status-dot {
+    outline: 2px solid #101820;
+    outline-offset: 2px;
 }

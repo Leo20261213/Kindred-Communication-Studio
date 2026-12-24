@@ -62,3 +62,320 @@ Deleting a card does not currently delete its media from IndexedDB; orphaned med
 
 ## Language note
 The speech-language setting selects a browser speech voice/locale when available. It does not translate card text. The user or communication partner should enter the card phrase in the intended language. Actual installed voices vary by browser and operating system.
+
+# Kindred - Mission 05: Accessibility and User Experience
+
+**Mission theme:** Accessibility, inclusive interaction, and safer
+communication-card management\
+**Architecture:** Local-first\
+**Technology:** HTML, CSS, JavaScript, localStorage, IndexedDB, and
+browser speech APIs
+
+------------------------------------------------------------------------
+
+## 1. Mission Overview
+
+Mission 05 builds on Mission 04's personalized communication features by
+improving accessibility and the user experience.
+
+The guiding principle is:
+
+> Kindred adapts to the person using it---not the other way around.
+
+Kindred is intended to support autistic people of all ages, families,
+and educators. Communication preferences and access needs vary from
+person to person, so the application should provide flexible,
+predictable, and respectful ways to communicate.
+
+This mission prioritizes accessible interaction while preserving the
+existing local-first architecture.
+
+## 2. Mission Goals
+
+-   Improve the usability of communication cards and their controls.
+-   Allow personalized communication cards to be removed safely.
+-   Remove associated personal photos and familiar voice recordings when
+    a card is deleted.
+-   Improve keyboard focus visibility and control sizing.
+-   Preserve existing larger-text and reduced-motion preferences.
+-   Improve handling of local-storage failures.
+-   Continue supporting responsive layouts and assistive technologies.
+-   Establish a foundation for further accessibility testing and
+    settings.
+
+## 3. Existing Application Features Preserved
+
+Mission 05 retains the features developed in earlier missions:
+
+### Communication Board
+
+-   Starter communication vocabulary.
+-   Personalized communication cards.
+-   Message building, undo, clear, and text-to-speech.
+-   Search and card reordering.
+
+### Personalization
+
+-   Personal photos attached to communication cards.
+-   Familiar voice recordings.
+-   Browser speech synthesis.
+-   Selectable speech language.
+
+### Feelings and Sensory Check-In
+
+-   Selectable feelings and sensory experiences.
+-   Spoken summaries of selected feelings.
+
+### Visual Routine Builder
+
+-   Add routine steps.
+-   Mark steps complete or incomplete.
+-   Remove routine steps.
+
+### Local Preferences
+
+-   Larger text.
+-   Reduced motion.
+-   Speech language selection.
+
+## 4. Mission 05 Implementation
+
+### 4.1 Communication Card Removal
+
+Personalized communication cards now include a **Remove** control.
+
+When a person selects Remove:
+
+1.  Kindred displays a confirmation prompt.
+2.  If the person cancels, no changes are made.
+3.  If the person confirms, Kindred saves the updated card list.
+4.  The selected card is removed from the current message.
+5.  The associated photo and voice recording are deleted from IndexedDB
+    when present.
+6.  Keyboard focus moves to another available communication card, or to
+    the Add Card control if no cards remain.
+7.  Kindred announces the outcome through the screen-reader status
+    region.
+
+The confirmation prompt helps prevent accidental deletion. The browser's
+native confirmation dialog is used in this implementation.
+
+### 4.2 Safer Local Storage
+
+The `saveData()` function now returns a Boolean result:
+
+-   `true` when the data is saved successfully.
+-   `false` when saving fails.
+
+Operations that depend on successful storage can use this result to
+avoid announcing a change that was not saved.
+
+The updated handling applies to: - Communication-card creation. -
+Communication-card reordering. - Routine-step creation. - Routine-step
+completion changes. - Routine-step removal. - Preference updates.
+
+### 4.3 Keyboard Accessibility
+
+Mission 05 improves keyboard usability through:
+
+-   Visible focus indicators.
+-   Focus styling for communication-card controls.
+-   Larger minimum target dimensions for card controls.
+-   Focus restoration after communication-card removal.
+-   Focus restoration after card reordering.
+
+The application should still undergo keyboard-only and screen-reader
+testing. These changes alone do not establish WCAG conformance.
+
+### 4.4 High-Contrast Styling Foundation
+
+The stylesheet includes a `body.high-contrast` class with stronger text
+and border contrast.
+
+This is a styling foundation only. A user-facing high-contrast setting
+and persistence logic have not yet been connected to the settings
+dialog.
+
+### 4.5 Text Resizing and Motion
+
+The existing larger-text preference and reduced-motion preference remain
+supported.
+
+Additional CSS improves text wrapping and control sizing when larger
+text is enabled. The stylesheet also includes a `prefers-reduced-motion`
+system preference and a forced-colors mode.
+
+## 5. Technical Architecture
+
+Mission 05 preserves the local-first application design.
+
+  -----------------------------------------------------------------------
+  Component                           Responsibility
+  ----------------------------------- -----------------------------------
+  `index.html`                        Application structure, navigation,
+                                      forms, and dialogs
+
+  `styles.css`                        Visual design, responsive layout,
+                                      and accessibility styling
+
+  `app.js`                            Application behavior, communication
+                                      cards, preferences, and media
+                                      operations
+
+  `localStorage`                      Communication-card metadata,
+                                      routine data, and preferences
+
+  IndexedDB (`KindredMedia`)          Personal photo and audio Blob
+                                      storage
+
+  Browser speech synthesis            Text-to-speech
+
+  Browser MediaRecorder               Familiar voice recording
+  -----------------------------------------------------------------------
+
+No cloud synchronization, user accounts, remote media storage, or
+backend service is introduced by Mission 05.
+
+## 6. Privacy and Data Handling
+
+Kindred's current architecture stores communication-card metadata and
+preferences in the browser's local storage. Personal photos and voice
+recordings are stored in IndexedDB.
+
+These data remain in the browser profile and are not uploaded by the
+current application.
+
+Important limitations:
+
+-   Local browser storage is not encrypted by this application.
+-   Data may be lost if browser site data is cleared.
+-   There is no cloud backup or synchronization.
+-   There are no user accounts or remote sharing features.
+-   Users should avoid placing sensitive personal photos or recordings
+    in the public source-code repository.
+
+When a card is deleted, the application attempts to delete its
+associated media. If media deletion fails, the application announces
+that cleanup was incomplete.
+
+## 7. Accessibility and Ethical Design Principles
+
+Kindred should support communication autonomy and individual choice.
+
+The application should:
+
+-   Never require spoken communication to use the communication board.
+-   Never require eye contact or task completion before a person can
+    communicate.
+-   Keep essential messages such as **No**, **Stop**, **Help**, and **I
+    need a break** accessible.
+-   Allow people to communicate at their own pace.
+-   Avoid treating routine completion as a condition for access to
+    communication.
+-   Support different communication styles and sensory preferences.
+-   Involve autistic people and AAC users as equal partners in design
+    and testing.
+
+Kindred is a communication-support project, not a clinical diagnosis
+tool or a replacement for established AAC supports or professional
+services.
+
+## 8. Testing Plan
+
+The following checks should be completed before considering Mission 05
+verified.
+
+### Communication Card Management
+
+-   [ ] Add a personalized card without a photo or recording.
+-   [ ] Add a personalized card with a photo.
+-   [ ] Add a personalized card with a voice recording.
+-   [ ] Remove a card and confirm the deletion.
+-   [ ] Cancel a removal and confirm the card remains.
+-   [ ] Confirm unrelated cards remain unchanged.
+-   [ ] Confirm associated photo and recording are removed.
+-   [ ] Confirm a removed card no longer remains in the current message.
+-   [ ] Confirm focus moves to a usable control after removal.
+
+### Storage and Persistence
+
+-   [ ] Reload the application and confirm saved cards remain.
+-   [ ] Confirm routine data remains after reload.
+-   [ ] Confirm preferences remain after reload.
+-   [ ] Test behavior when browser storage is unavailable or full.
+-   [ ] Confirm failed saves do not produce success announcements.
+
+### Accessibility
+
+-   [ ] Navigate the application using only a keyboard.
+-   [ ] Check visible focus indicators.
+-   [ ] Test with a screen reader.
+-   [ ] Test browser zoom and enlarged text.
+-   [ ] Test reduced-motion behavior.
+-   [ ] Test Windows forced-colors mode where available.
+-   [ ] Check text and control contrast.
+-   [ ] Test on mobile and tablet screen sizes.
+
+**Testing status:** These are planned verification steps. Do not mark a
+test as passed until it has actually been performed.
+
+## 9. Known Limitations and Next Steps
+
+Mission 05 is an incremental accessibility improvement, not a completed
+accessibility audit.
+
+Remaining work includes:
+
+1.  Add a user-facing high-contrast setting to the settings dialog.
+2.  Replace the basic larger-text toggle with more flexible text-size
+    choices.
+3.  Review screen-reader labels and announcements across all application
+    views.
+4.  Improve keyboard navigation and focus handling throughout the
+    application.
+5.  Evaluate color contrast against WCAG 2.2 AA criteria.
+6.  Conduct keyboard, screen-reader, zoom, and mobile testing.
+7.  Invite autistic people and AAC users to participate in usability
+    testing.
+
+The current high-contrast CSS class is not yet connected to a settings
+control.
+
+## 10. Files Updated
+
+-   `app.js`
+    -   Added communication-card removal.
+    -   Added associated IndexedDB media cleanup.
+    -   Improved save-result handling.
+    -   Improved focus restoration after card actions.
+    -   Updated Mission 05 initialization announcement.
+-   `styles.css`
+    -   Added accessible card-control sizing.
+    -   Improved keyboard focus styling.
+    -   Added high-contrast styling foundation.
+    -   Improved text wrapping and enlarged-control sizing.
+    -   Added forced-colors support.
+-   `index.html`
+    -   Existing Mission 04 structure remains in use.
+    -   No HTML changes are required for the current native confirmation
+        prompt.
+    -   A future settings update will require changes to the settings
+        dialog.
+
+## 11. Git Commit
+
+After testing the updated application, save and push the Mission 05
+work:
+
+``` powershell
+git add .
+git commit -m "Mission 05: improve accessibility and card management"
+git push
+```
+
+------------------------------------------------------------------------
+
+**Kindred --- Communication Studio**\
+*Communication. Independence. Accessibility.*
+
+**Mission 05:** Accessibility and User Experience

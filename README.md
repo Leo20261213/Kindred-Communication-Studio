@@ -1,4 +1,4 @@
-# Kindred — Communication Studio
+﻿# Kindred â€” Communication Studio
 
 A responsive, local-first AAC and visual-support starter app. Built with plain HTML, CSS, and JavaScript so it can run in VS Code without installing packages.
 
@@ -31,7 +31,7 @@ The app stores custom cards and routines in this browser's local storage. It doe
 4. Conduct usability testing with autistic people and AAC users, paying them for their expertise.
 5. Add secure, accessible sync only after a privacy and threat-model review.
 
-# Kindred — Communication Studio | Mission 04
+# Kindred â€” Communication Studio | Mission 04
 
 Mission 04 adds personalized communication features to the original Kindred prototype.
 
@@ -187,14 +187,16 @@ Mission 05 improves keyboard usability through:
 The application should still undergo keyboard-only and screen-reader
 testing. These changes alone do not establish WCAG conformance.
 
-### 4.4 High-Contrast Styling Foundation
+### 4.4 High-Contrast Display Setting
 
-The stylesheet includes a `body.high-contrast` class with stronger text
-and border contrast.
+Mission 05 includes a user-facing high-contrast setting.
 
-This is a styling foundation only. A user-facing high-contrast setting
-and persistence logic have not yet been connected to the settings
-dialog.
+- Users can enable or disable high-contrast display.
+- The setting updates the application's visual styling.
+- The preference is saved locally in the browser.
+- High-contrast styling improves visual distinction between interface elements.
+
+This feature is an accessibility improvement, not a claim of WCAG 2.2 AA conformance.
 
 ### 4.5 Text Resizing and Motion
 
@@ -379,3 +381,175 @@ git push
 *Communication. Independence. Accessibility.*
 
 **Mission 05:** Accessibility and User Experience
+
+## Mission 06 â€” Communication Intelligence
+
+**Mission theme:** Optional communication suggestions and personalized vocabulary
+**Architecture:** Local-first
+**Technology:** HTML, CSS, JavaScript, and browser localStorage
+
+### Mission Overview
+
+Mission 06 introduces optional communication suggestions to help people build messages using their existing communication vocabulary.
+
+The purpose is to support communication without assuming what a person wants to say.
+
+### Features
+
+- Provides optional phrase suggestions based on the most recently selected communication card.
+- Displays related vocabulary from the same category.
+- Allows the person to select a suggestion and add it to their message.
+- Preserves existing message-building, undo, clear, and speech functionality.
+- Keeps the communication process under the person's control.
+
+### Privacy and Architecture
+
+Mission 06 uses local JavaScript logic. It does not require a remote AI service, API key, cloud account, or cloud synchronization.
+
+Suggestions are optional and should never be treated as predictions of a person's intentions.
+
+---
+
+## Mission 07 â€” Personalized Learning and Visual Supports
+
+**Mission theme:** Personalized learning activities and visual learning steps
+**Architecture:** Local-first
+**Technology:** HTML, CSS, JavaScript, and browser localStorage
+
+### 1. Mission Overview
+
+Mission 07 expands Kindred beyond communication support by introducing a personalized learning area.
+
+The goal is to allow people to create visual learning activities that reflect their interests, preferences, and individual learning styles.
+
+The guiding principle is:
+
+> Learn in your own way. Move at your own pace.
+
+Learning activities are customizable, and individual steps are optional.
+
+### 2. Mission Goals
+
+- Introduce a dedicated learning section.
+- Allow people to create personalized learning activities.
+- Support activity titles, descriptions, and visual symbols.
+- Allow multiple learning steps within an activity.
+- Support adding and removing learning steps.
+- Allow steps to be marked complete or returned to an incomplete state.
+- Preserve activities and step progress after refreshing the browser.
+- Maintain the existing local-first architecture.
+
+### 3. Mission 07 Features
+
+#### 3.1 Personalized Learning Activities
+
+People can create learning activities using:
+
+- Activity name.
+- Picture or symbol.
+- Optional activity description.
+- Optional initial learning steps.
+
+Each activity is displayed as an individual visual learning card.
+
+#### 3.2 Learning Steps
+
+Each activity can contain multiple learning steps.
+
+People can:
+
+- Add new learning steps.
+- Assign a visual symbol to a step.
+- Mark a step as done.
+- Undo a completed step.
+- Remove an individual step.
+
+Steps can be explored in any order. Completion is not required to access communication or other application features.
+
+#### 3.3 Activity Management
+
+People can create and remove learning activities.
+
+Removing an activity also removes its associated steps from the application's saved learning-activity data.
+
+#### 3.4 Persistence
+
+Mission 07 saves learning activities in browser localStorage using the storage key:
+
+`kindred-learning-activities`
+
+Saved information includes activity titles, symbols, descriptions, learning steps, and their completion states.
+
+Activities remain available after a browser refresh when local browser storage is preserved.
+
+### 4. Technical Architecture
+
+| Component | Responsibility |
+|---|---|
+| `index.html` | Learning navigation, activity interface, and creation dialogs |
+| `styles.css` | Learning activity cards, step layouts, responsive styling, and accessibility presentation |
+| `app.js` | Activity creation, rendering, step management, and persistence |
+| `localStorage` | Saves personalized learning activities and step states |
+
+Mission 07 does not introduce cloud synchronization, user accounts, remote AI services, or a backend server.
+
+### 5. Testing and Verification
+
+The following Mission 07 functionality was tested locally:
+
+- [x] Learning section loads successfully.
+- [x] Create a personalized learning activity.
+- [x] Enter an activity title and description.
+- [x] Select an activity symbol.
+- [x] Create initial learning steps.
+- [x] Add additional learning steps.
+- [x] Mark learning steps complete.
+- [x] Undo learning-step completion.
+- [x] Remove individual learning steps.
+- [x] Remove learning activities.
+- [x] Confirm saved activities remain after refreshing the browser.
+
+**Testing status:** Mission 07 successfully passed the user's local functional testing.
+
+### 6. Accessibility and Ethical Design
+
+Kindred should support individual choice, independence, and different learning preferences.
+
+The learning experience should:
+
+- Allow people to learn at their own pace.
+- Avoid treating task completion as a requirement.
+- Support personalized activities and visual symbols.
+- Respect a person's decision to skip or stop an activity.
+- Avoid assuming that every person learns in the same way.
+- Keep communication access independent of learning progress.
+
+Autistic people and AAC users should be involved as equal partners in the design and evaluation of these features.
+
+### 7. Privacy and Limitations
+
+Learning activities are stored locally in the browser.
+
+The application does not currently provide encrypted storage, cloud backup, account-based access, or synchronization between devices.
+
+Clearing browser site data may remove saved learning activities.
+
+Users should avoid including sensitive personal information in activity descriptions or public source-code files.
+
+Mission 07 is a learning-support feature within a prototype and is not a clinical or educational assessment tool.
+
+---
+
+## Development Progress
+
+- Mission 04 â€” Personalized Communication: Completed.
+- Mission 05 â€” Accessibility and User Experience: Completed.
+- Mission 06 â€” Communication Intelligence: Implemented.
+- Mission 07 â€” Personalized Learning and Visual Supports: Locally tested successfully.
+
+**Next development direction:** Continue improving accessibility, privacy, personalization, and usability while preserving Kindred's local-first architecture.
+
+---
+
+**Kindred â€” Communication Studio**
+*Communication. Independence. Accessibility.*

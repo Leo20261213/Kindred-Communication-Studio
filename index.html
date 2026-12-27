@@ -58,6 +58,12 @@
         My learning
       </button>
 
+      <!-- MISSION 08 NAVIGATION -->
+      <button class="nav-item" data-view="aiassist">
+        <span aria-hidden="true">✦</span>
+        AI assistance
+      </button>
+
       <div class="side-help">
         <div class="help-icon">♡</div>
         <strong>Your voice matters.</strong>
@@ -155,6 +161,7 @@
 
       <!-- MODULE 02: FEELINGS CHECK-IN -->
       <section id="checkinView" class="view hidden">
+
         <div class="page-heading">
           <div>
             <p class="eyebrow">CHECK-IN</p>
@@ -181,6 +188,7 @@
 
       <!-- MODULE 03: VISUAL ROUTINE BUILDER -->
       <section id="routineView" class="view hidden">
+
         <div class="page-heading">
           <div>
             <p class="eyebrow">MY ROUTINE</p>
@@ -190,7 +198,9 @@
               You can change the order or skip a step.
             </p>
           </div>
-          <button class="primary-button" id="addRoutineButton">＋ Add a step</button>
+          <button class="primary-button" id="addRoutineButton">
+            ＋ Add a step
+          </button>
         </div>
 
         <div class="routine-intro">
@@ -206,6 +216,7 @@
 
       <!-- MODULE 04: MISSION 07 PERSONALIZED LEARNING -->
       <section id="learningView" class="view hidden">
+
         <div class="page-heading">
           <div>
             <p class="eyebrow">MISSION 07 · PERSONALIZED LEARNING</p>
@@ -234,12 +245,141 @@
         <div id="learningActivityList" class="learning-activity-list" aria-live="polite"></div>
       </section>
 
+      <!-- MODULE 05: MISSION 08 AI-ASSISTED ACCESSIBILITY -->
+      <section id="aiassistView" class="view hidden">
+
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">MISSION 08 · AI-ASSISTED ACCESSIBILITY</p>
+            <h1>Understand words in your own way.</h1>
+            <p class="subheading">
+              Optional language support. You decide what to ask,
+              what to keep, and what to ignore.
+            </p>
+          </div>
+        </div>
+
+        <!-- PRIVACY AND CONSENT -->
+        <section class="ai-privacy-panel" aria-labelledby="aiPrivacyHeading">
+
+          <h2 id="aiPrivacyHeading">Before using AI assistance</h2>
+
+          <p>
+            When you submit text, it is sent to Kindred's secure server
+            and an AI service to generate a response. Do not include
+            passwords, private information, or details you do not want
+            to share.
+          </p>
+
+          <p>
+            AI responses can be incorrect or miss context.
+            Review suggestions before using them.
+            Your existing communication tools work without AI.
+          </p>
+
+          <label class="ai-consent">
+            <input type="checkbox" id="aiConsent">
+            <span>
+              I understand that the text I submit will be processed
+              by an AI service, and I choose to use this feature.
+            </span>
+          </label>
+
+        </section>
+
+        <!-- AI TOOL SELECTION -->
+        <section class="ai-tool-panel" aria-labelledby="aiToolHeading">
+
+          <p class="eyebrow">YOUR CHOICE</p>
+          <h2 id="aiToolHeading">What would you like help with?</h2>
+
+          <label for="aiTask">Choose an assistance tool</label>
+
+          <select id="aiTask">
+            <option value="simplify">
+              Simplify complex language
+            </option>
+            <option value="explain-expression">
+              Explain an expression
+            </option>
+            <option value="suggest-vocabulary">
+              Suggest vocabulary
+            </option>
+          </select>
+
+          <label for="aiInput" id="aiInputLabel">
+            Text to simplify
+          </label>
+
+          <textarea id="aiInput" rows="6" maxlength="1500"
+            placeholder="Paste or type the text you would like help understanding."
+            aria-describedby="aiInputHelp"></textarea>
+
+          <p id="aiInputHelp" class="field-help">
+            You control what text is submitted. Maximum 1,500 characters.
+          </p>
+
+          <div class="ai-actions">
+
+            <button type="button" class="primary-button" id="aiSubmitButton">
+              ✦ Get assistance
+            </button>
+
+            <button type="button" class="soft-button" id="aiClearButton">
+              Clear
+            </button>
+
+          </div>
+
+          <p id="aiStatus" class="ai-status" role="status" aria-live="polite">
+            AI assistance is optional and currently waiting for your input.
+          </p>
+
+        </section>
+
+        <!-- AI RESULTS -->
+        <section class="ai-result-panel" aria-labelledby="aiResultHeading">
+
+          <div class="ai-result-heading">
+            <div>
+              <p class="eyebrow">YOUR RESULTS</p>
+              <h2 id="aiResultHeading">AI response</h2>
+            </div>
+          </div>
+
+          <div id="aiResult" class="ai-result" aria-live="polite" aria-atomic="true">
+            Your response will appear here after you submit text.
+          </div>
+
+          <div class="ai-result-actions">
+
+            <button type="button" class="soft-button" id="aiCopyButton" disabled>
+              Copy response
+            </button>
+
+            <button type="button" class="soft-button" id="aiAddVocabularyButton" disabled>
+              Add a vocabulary suggestion to my board
+            </button>
+
+          </div>
+
+          <p class="field-help">
+            Suggestions are not automatically added to your communication board
+            or spoken aloud. You remain in control.
+          </p>
+
+        </section>
+
+      </section>
+
     </section>
   </main>
 
   <!-- MISSION 04: ADD PERSONALIZED CARD -->
   <dialog id="addCardDialog" class="modal">
+
     <form method="dialog" id="addCardForm">
+
       <div class="modal-heading">
         <div>
           <p class="eyebrow">MISSION 04 · MAKE IT YOURS</p>
@@ -298,7 +438,9 @@
       </div>
 
       <div class="media-field">
+
         <span class="field-title">Familiar voice recording (optional)</span>
+
         <p class="field-help">
           Record a short word or phrase in a familiar voice.
           You can use text-to-speech instead if you prefer.
@@ -306,26 +448,33 @@
 
         <div class="record-controls">
           <button type="button" class="soft-button" id="startRecordingButton">● Record voice</button>
+
           <button type="button" class="soft-button" id="stopRecordingButton" disabled>■ Stop</button>
+
           <button type="button" class="soft-button" id="previewRecordingButton" disabled>▶ Preview</button>
+
           <button type="button" class="text-button" id="clearRecordingButton" disabled>Remove</button>
         </div>
 
         <p id="recordingStatus" class="recording-status" aria-live="polite">
           No voice recording added.
         </p>
+
       </div>
 
       <div class="modal-actions">
         <button class="soft-button" value="cancel">Cancel</button>
         <button class="primary-button" id="saveCardButton" value="default">Save card</button>
       </div>
+
     </form>
   </dialog>
 
   <!-- ADD ROUTINE STEP -->
   <dialog id="addRoutineDialog" class="modal">
+
     <form method="dialog" id="addRoutineForm">
+
       <div class="modal-heading">
         <div>
           <p class="eyebrow">MY ROUTINE</p>
@@ -359,12 +508,15 @@
         <button class="soft-button" value="cancel">Cancel</button>
         <button class="primary-button" id="saveRoutineButton" value="default">Add step</button>
       </div>
+
     </form>
   </dialog>
 
   <!-- MISSION 07: CREATE A VISUAL LEARNING ACTIVITY -->
   <dialog id="addLearningActivityDialog" class="modal">
+
     <form method="dialog" id="addLearningActivityForm">
+
       <div class="modal-heading">
         <div>
           <p class="eyebrow">MISSION 07 · MAKE IT YOURS</p>
@@ -416,12 +568,15 @@
           Create activity
         </button>
       </div>
+
     </form>
   </dialog>
 
   <!-- MISSION 07: ADD A STEP TO AN EXISTING ACTIVITY -->
   <dialog id="addLearningStepDialog" class="modal">
+
     <form method="dialog" id="addLearningStepForm">
+
       <div class="modal-heading">
         <div>
           <p class="eyebrow">MY LEARNING</p>
@@ -456,12 +611,15 @@
         <button class="soft-button" value="cancel">Cancel</button>
         <button class="primary-button" value="default">Add step</button>
       </div>
+
     </form>
   </dialog>
 
   <!-- DISPLAY AND SPEECH SETTINGS -->
   <dialog id="settingsDialog" class="modal">
+
     <form method="dialog">
+
       <div class="modal-heading">
         <div>
           <p class="eyebrow">YOUR SPACE</p>
@@ -515,12 +673,15 @@
       <div class="modal-actions">
         <button class="primary-button" value="default">Done</button>
       </div>
+
     </form>
   </dialog>
 
   <div id="liveNotice" class="sr-only" role="status" aria-live="polite"></div>
 
+  <!-- APPLICATION SCRIPTS -->
   <script src="app.js"></script>
+  <script src="mission08.js"></script>
 
 </body>
 

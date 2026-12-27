@@ -1366,4 +1366,188 @@ body.high-contrast .learning-empty p {
     .learning-step-label {
         min-width: calc(100% - 55px);
     }
+
+    /* ============================================================
+   KINDRED — COMMUNICATION STUDIO
+   MISSION 08: AI-ASSISTED ACCESSIBILITY
+   Optional, user-controlled language support
+   ============================================================ */
+
+    .ai-privacy-panel,
+    .ai-tool-panel,
+    .ai-result-panel {
+        background: #ffffff;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 26px;
+        margin: 24px 0;
+    }
+
+    /* PRIVACY AND CONSENT */
+
+    .ai-privacy-panel {
+        background: #f0f5fc;
+        border-left: 5px solid var(--blue);
+    }
+
+    .ai-privacy-panel h2,
+    .ai-tool-panel h2,
+    .ai-result-panel h2 {
+        margin-top: 0;
+        color: var(--ink);
+    }
+
+    .ai-privacy-panel p,
+    .ai-tool-panel p,
+    .ai-result-panel p {
+        color: var(--muted);
+        line-height: 1.7;
+    }
+
+    .ai-consent {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-top: 20px;
+        padding: 16px;
+        background: #ffffff;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        line-height: 1.6;
+        cursor: pointer;
+    }
+
+    .ai-consent input {
+        width: 21px;
+        height: 21px;
+        flex-shrink: 0;
+        margin-top: 2px;
+        accent-color: var(--blue);
+    }
+
+    /* AI TOOL INPUTS */
+
+    .ai-tool-panel label:not(.ai-consent) {
+        display: block;
+        font-weight: 800;
+        margin: 20px 0 8px;
+        color: var(--ink);
+    }
+
+    .ai-tool-panel select,
+    .ai-tool-panel textarea {
+        width: 100%;
+        padding: 14px;
+        border: 1px solid #cbd5e1;
+        border-radius: 12px;
+        background: #ffffff;
+        color: var(--ink);
+        font: inherit;
+    }
+
+    .ai-tool-panel textarea {
+        resize: vertical;
+        min-height: 140px;
+        line-height: 1.6;
+    }
+
+    .ai-tool-panel select:focus-visible,
+    .ai-tool-panel textarea:focus-visible {
+        outline: 3px solid #e3a93b;
+        outline-offset: 3px;
+    }
+
+    /* AI BUTTONS */
+
+    .ai-actions,
+    .ai-result-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 20px;
+    }
+
+    .ai-status {
+        margin-top: 16px;
+        padding: 12px 14px;
+        background: #f5f7fb;
+        border-radius: 10px;
+    }
+
+    /* AI RESPONSE */
+
+    .ai-result {
+        min-height: 150px;
+        padding: 20px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: #f8fafc;
+        color: var(--ink);
+        line-height: 1.8;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+
+    .ai-result.is-loading {
+        opacity: 0.7;
+    }
+
+    .ai-result-actions button:disabled,
+    .ai-tool-panel button:disabled {
+        cursor: not-allowed;
+        opacity: 0.5;
+    }
+
+    /* ACCESSIBILITY SETTINGS */
+
+    body.large-text .ai-result,
+    body.large-text .ai-privacy-panel,
+    body.large-text .ai-tool-panel {
+        font-size: 1.15rem;
+    }
+
+    body.high-contrast .ai-privacy-panel,
+    body.high-contrast .ai-tool-panel,
+    body.high-contrast .ai-result-panel {
+        background: #ffffff;
+        border: 2px solid #000000;
+        color: #000000;
+    }
+
+    body.high-contrast .ai-result {
+        background: #ffffff;
+        color: #000000;
+        border: 2px solid #000000;
+    }
+
+    body.high-contrast .ai-status {
+        background: #ffffff;
+        color: #000000;
+        border: 1px solid #000000;
+    }
+
+    body.reduce-motion .ai-result {
+        scroll-behavior: auto;
+    }
+
+    /* RESPONSIVE DESIGN */
+
+    @media (max-width: 700px) {
+
+        .ai-privacy-panel,
+        .ai-tool-panel,
+        .ai-result-panel {
+            padding: 18px;
+        }
+
+        .ai-actions,
+        .ai-result-actions {
+            flex-direction: column;
+        }
+
+        .ai-actions button,
+        .ai-result-actions button {
+            width: 100%;
+        }
+    }
 }

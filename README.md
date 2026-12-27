@@ -1,6 +1,6 @@
-﻿# Kindred â€” Communication Studio
+﻿# Kindred — Communication Studio
 
-A responsive, local-first AAC and visual-support starter app. Built with plain HTML, CSS, and JavaScript so it can run in VS Code without installing packages.
+A responsive communication and visual-support application built with HTML, CSS, and JavaScript. Kindred keeps its core communication, personalization, accessibility, and learning features local to the browser, with an optional AI Assistance feature that connects to a separately hosted secure backend.
 
 ## Included in this prototype
 - Picture/word communication board with phrase building, undo, clear, and browser text-to-speech.
@@ -31,7 +31,7 @@ The app stores custom cards and routines in this browser's local storage. It doe
 4. Conduct usability testing with autistic people and AAC users, paying them for their expertise.
 5. Add secure, accessible sync only after a privacy and threat-model review.
 
-# Kindred â€” Communication Studio | Mission 04
+# Kindred — Communication Studio | Mission 04
 
 Mission 04 adds personalized communication features to the original Kindred prototype.
 
@@ -382,7 +382,7 @@ git push
 
 **Mission 05:** Accessibility and User Experience
 
-## Mission 06 â€” Communication Intelligence
+## Mission 06 — Communication Intelligence
 
 **Mission theme:** Optional communication suggestions and personalized vocabulary
 **Architecture:** Local-first
@@ -410,7 +410,7 @@ Suggestions are optional and should never be treated as predictions of a person'
 
 ---
 
-## Mission 07 â€” Personalized Learning and Visual Supports
+## Mission 07 — Personalized Learning and Visual Supports
 
 **Mission theme:** Personalized learning activities and visual learning steps
 **Architecture:** Local-first
@@ -540,16 +540,210 @@ Mission 07 is a learning-support feature within a prototype and is not a clinica
 
 ---
 
-## Development Progress
 
-- Mission 04 â€” Personalized Communication: Completed.
-- Mission 05 â€” Accessibility and User Experience: Completed.
-- Mission 06 â€” Communication Intelligence: Implemented.
-- Mission 07 â€” Personalized Learning and Visual Supports: Locally tested successfully.
-
-**Next development direction:** Continue improving accessibility, privacy, personalization, and usability while preserving Kindred's local-first architecture.
 
 ---
 
-**Kindred â€” Communication Studio**
+## Mission 08 — Optional AI Assistance
+
+**Mission theme:** Optional language support and vocabulary exploration  
+**Architecture:** Local-first core application with a separate AI backend  
+**Technology:** HTML, CSS, JavaScript, Node.js, Express, and the OpenAI Responses API
+
+### 1. Mission Overview
+
+Mission 08 introduces optional AI-powered language assistance to Kindred. The feature is designed to help people explore wording and vocabulary while keeping the person in control of every communication decision.
+
+AI assistance is an optional support tool. It does not replace the communication board, browser speech features, personalized vocabulary, visual routines, or other core functions.
+
+### 2. Available AI Assistance Tasks
+
+The Mission 08 interface provides three task types:
+
+- **Simplify language:** Request a clearer, easier-to-understand version of text.
+- **Explain an expression:** Explore the possible meaning of an expression, including the possibility that wording is figurative or context-dependent.
+- **Suggest vocabulary:** Request short vocabulary or phrase ideas for a situation. The person can review a suggestion before choosing whether to add a phrase to the communication board.
+
+AI responses may be inaccurate, incomplete, or unsuitable for a particular context. The person should be able to reject, edit, or ignore any suggestion.
+
+### 3. Consent and User Control
+
+Before submitting text for AI assistance, the user must actively select the consent control in the AI Assistance interface.
+
+- The user chooses when to make an AI request.
+- The user chooses which text to submit.
+- AI output is displayed for review.
+- AI output is not automatically added to the communication board or spoken aloud.
+- The user may clear the input and result.
+- Core communication features do not depend on AI availability.
+
+Do not submit private or identifying information in AI requests.
+
+### 4. Technical Architecture
+
+The frontend and backend are separate services:
+
+| Component | Responsibility |
+|---|---|
+| `index.html` | AI Assistance navigation and interface |
+| `styles.css` | AI Assistance layout, controls, result display, and responsive styling |
+| `mission08.js` | Consent handling, request validation, backend communication, result display, and optional vocabulary addition |
+| `backend/server.js` | Express API, request validation, CORS policy, rate limiting, and OpenAI API calls |
+| `backend/package.json` | Backend dependencies and run scripts |
+| `backend/.env` | Local environment variables, including the server-side API key; this file must not be committed |
+| `backend/.env.example` | Example environment-variable names and configuration |
+| OpenAI Responses API | Generates the requested text assistance |
+
+The frontend is configured to call the local backend at:
+
+```text
+http://localhost:8787
+```
+
+The backend exposes:
+
+- `GET /health` — reports whether the backend is running and whether the OpenAI client is configured.
+- `POST /api/assist` — accepts a supported task and text, then returns an AI-generated text result.
+
+The frontend can be served locally at `http://localhost:8000/`. The frontend and backend must both be running for live AI requests to work.
+
+### 5. Run Mission 08 Locally
+
+#### Start the frontend
+
+From the Kindred project folder, run:
+
+```powershell
+python -m http.server 8000
+```
+
+Open:
+
+```text
+http://localhost:8000/
+```
+
+#### Configure and start the backend
+
+Open a second terminal and move into the backend folder:
+
+```powershell
+cd backend
+npm install
+```
+
+Create a local `.env` file based on `.env.example`, then configure the required server-side values. Set `OPENAI_API_KEY` to an API key belonging to your OpenAI API project. Set `OPENAI_MODEL` to a model that is currently available to that API project and supported by the Responses API. Do not copy an example model name without checking availability for your project.
+
+Start the backend:
+
+```powershell
+npm run dev
+```
+
+Check the backend health endpoint:
+
+```text
+http://localhost:8787/health
+```
+
+Keep the backend terminal running while testing AI Assistance.
+
+### 6. Security and Privacy Notes
+
+- The OpenAI API key belongs only in the backend environment. Never place it in `index.html`, `app.js`, `mission08.js`, another browser-delivered file, or the public GitHub repository.
+- Keep `backend/.env` out of Git. The backend `.gitignore` should exclude it.
+- The AI feature is text-only in this implementation. Do not send personal photos, voice recordings, or IndexedDB media to the AI service.
+- The backend request uses `store: false`. This setting does not mean that all forms of service-side retention are impossible; applicable abuse-monitoring and data-control policies may still apply.
+- Avoid logging submitted text, personal information, API keys, or generated responses.
+- The local in-memory rate limiter is suitable only as a prototype safeguard. It is not a complete production abuse-prevention system, especially across multiple server instances.
+- CORS is not authentication. A public backend needs additional abuse protection, usage limits, monitoring, and spending controls.
+- Review applicable privacy and child-data obligations before making the service available to children or the public.
+- Do not claim that the application is fully secure, compliant, or production-ready based only on a successful local test.
+
+### 7. Testing and Verification
+
+The AI Assistance interface has been opened and verified locally by the project owner.
+
+Complete the following checks before marking the full Mission 08 integration verified:
+
+- [ ] Confirm the backend starts without errors.
+- [ ] Confirm `/health` reports the expected configuration status.
+- [ ] Submit a language-simplification request with consent enabled.
+- [ ] Submit an expression-explanation request with consent enabled.
+- [ ] Submit a vocabulary-suggestion request with consent enabled.
+- [ ] Confirm requests are blocked when consent is not selected.
+- [ ] Confirm empty input and text over the configured limit are rejected.
+- [ ] Confirm AI output is displayed as text and is not automatically spoken.
+- [ ] Confirm the user can clear the input and result.
+- [ ] Confirm a vocabulary suggestion is added only after the user selects the add action.
+- [ ] Confirm the original communication board, routines, personalization, and accessibility settings still work.
+- [ ] Confirm AI features are unavailable gracefully when the backend is stopped or the network is unavailable.
+- [ ] Confirm no API key, submitted text, or private media is exposed in frontend files or Git history.
+
+**Testing status:** The local AI Assistance interface has been verified. The checklist above distinguishes interface verification from full backend/API verification; mark each item only after performing it.
+
+### 8. Deployment Notes
+
+The GitHub Pages frontend and the AI backend must be deployed separately.
+
+- GitHub Pages can host the static frontend files.
+- GitHub Pages cannot run the Node.js Express backend.
+- Deploy the backend to a suitable server-hosting provider that supports environment variables and HTTPS.
+- Configure the backend's `ALLOWED_ORIGINS` to allow the exact published GitHub Pages origin.
+- Update the frontend API base URL in `mission08.js` to the deployed HTTPS backend URL before publishing the frontend.
+- Configure the API key and model on the backend host, not in GitHub Pages source files.
+- Add production-grade rate limits, abuse controls, usage/spend limits, and operational monitoring before public release.
+- Re-test all three AI tasks against the deployed backend after publication.
+
+Do not publish a frontend that points to `localhost` if the intention is for other people to use the hosted site. `localhost` refers to each visitor's own device, not the deployed backend.
+
+### 9. Files Added or Updated
+
+Expected Mission 08 project files:
+
+```text
+Kindred_Communication_Studio/
+├── index.html
+├── styles.css
+├── app.js
+├── mission08.js
+├── README.md
+└── backend/
+    ├── package.json
+    ├── server.js
+    ├── .env.example
+    ├── .gitignore
+    └── .env              # local only; never commit
+```
+
+Preserve the existing `app.js` and earlier mission functionality. Mission 08 adds `mission08.js` rather than replacing the existing application script.
+
+### 10. Git Commit
+
+After reviewing the files and completing the appropriate local tests, commit the Mission 08 work:
+
+```powershell
+git status
+git add README.md index.html styles.css mission08.js backend/package.json backend/server.js backend/.env.example backend/.gitignore
+git status
+git commit -m "Mission 08: add optional AI assistance"
+git push origin main
+```
+
+Before committing, confirm that `backend/.env` is ignored and is not staged. Do not use `git add .` until you have checked that no secrets, personal media, or unrelated files are included.
+
+
+## Development Progress
+
+- Mission 04 — Personalized Communication: Completed.
+- Mission 05 — Accessibility and User Experience: Completed.
+- Mission 06 — Communication Intelligence: Implemented.
+- Mission 07 — Personalized Learning and Visual Supports: Locally tested successfully.
+- Mission 08 — Optional AI Assistance: Frontend and local backend integration implemented; local interface verified. Complete the API-function and deployment checks before marking the full mission production-ready.
+
+**Next development direction:** Validate the Mission 08 backend and AI tasks, deploy the backend securely, publish the updated frontend, and continue accessibility and privacy testing with autistic people and AAC users as equal design partners.
+
+---
+
+**Kindred — Communication Studio**
 *Communication. Independence. Accessibility.*
